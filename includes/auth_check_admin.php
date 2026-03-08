@@ -2,7 +2,7 @@
 session_start();
 
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
-    header('Location: ../login.php?erreur=acces');
+    header('Location: /login.php?erreur=acces');
     exit();
 }
 
@@ -15,7 +15,7 @@ $stmt->execute([':id' => $_SESSION['user_id']]);
 
 if ($stmt->rowCount() == 0) {
     session_destroy();
-    header('Location: ../login.php?erreur=acces');
+    header('Location: /login.php?erreur=acces');
     exit();
 }
 ?>
