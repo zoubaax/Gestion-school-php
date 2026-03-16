@@ -73,6 +73,33 @@ CREATE TABLE modules (
     FOREIGN KEY (code_f) REFERENCES filieres(CodeF) ON DELETE CASCADE
 );
 
+-- Table emploi_temps
+CREATE TABLE emploi_temps (
+    id SERIAL PRIMARY KEY,
+    filiere_code VARCHAR(10) NOT NULL,
+    module_id INT NOT NULL,
+    jour VARCHAR(15) CHECK (jour IN ('Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi')) NOT NULL,
+    heure_debut TIME NOT NULL,
+    heure_fin TIME NOT NULL,
+    salle_id INT,
+    professeur VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (filiere_code) REFERENCES filieres(CodeF) ON DELETE CASCADE,
+    FOREIGN KEY (module_id) REFERENCES modules(id) ON DELETE CASCADE
+);
+
+-- Table salles
+CREATE TABLE salles (
+    id SERIAL PRIMARY KEY,
+    nom_salle VARCHAR(50) UNIQUE NOT NULL,
+    capacite INT,
+    type_salle VARCHAR(20) CHECK (type_salle IN ('Cours', 'TP', 'Amphi', 'Labo')) DEFAULT 'Cours',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Update emploi_temps to link to salles
+ALTER TABLE emploi_temps ADD CONSTRAINT fk_emploi_salle FOREIGN KEY (salle_id) REFERENCES salles(id) ON DELETE SET NULL;
+
 -- Insertion sample modules
 INSERT INTO modules (code_m, nom_m, volume_horaire, code_f) VALUES 
 ('PHP_01', 'Développement PHP', 40, 'GINFO'),

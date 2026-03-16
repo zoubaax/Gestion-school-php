@@ -106,7 +106,48 @@ switch ($page) {
                 break;
         }
         break;
-    
+
+    // Time table routes
+    case 'emploi':
+        require_once __DIR__ . '/controllers/EmploiController.php';
+        $controller = new EmploiController();
+        
+        switch ($action) {
+            case 'index':
+            default:
+                $controller->index();
+                break;
+            case 'ajouter':
+                $controller->create();
+                break;
+            case 'supprimer':
+                $controller->delete();
+                break;
+        }
+        break;
+
+    // Room management routes
+    case 'salles':
+        require_once __DIR__ . '/controllers/SalleController.php';
+        $controller = new SalleController();
+        
+        switch ($action) {
+            case 'index':
+            default:
+                $controller->index();
+                break;
+            case 'ajouter':
+                $controller->create();
+                break;
+            case 'modifier':
+                $controller->edit();
+                break;
+            case 'supprimer':
+                $controller->delete();
+                break;
+        }
+        break;
+
     // User routes
     case 'profil':
         require_once __DIR__ . '/controllers/UserController.php';
