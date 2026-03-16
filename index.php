@@ -84,6 +84,28 @@ switch ($page) {
                 break;
         }
         break;
+
+    // Admin routes - Modules
+    case 'modules':
+        require_once __DIR__ . '/controllers/ModuleController.php';
+        $controller = new ModuleController();
+        
+        switch ($action) {
+            case 'index':
+            default:
+                $controller->index();
+                break;
+            case 'ajouter':
+                $controller->create();
+                break;
+            case 'modifier':
+                $controller->edit();
+                break;
+            case 'supprimer':
+                $controller->delete();
+                break;
+        }
+        break;
     
     // User routes
     case 'profil':

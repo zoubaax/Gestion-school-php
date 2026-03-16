@@ -61,6 +61,26 @@ INSERT INTO filieres (CodeF, IntituleF, responsable, nbPlaces, created_at) VALUE
 ('GTR', 'Génie Télécommunications', 'Pr. ALAOUI', 45, CURRENT_TIMESTAMP),
 ('GIL', 'Génie Industriel', 'Pr. CHRAIBI', 40, CURRENT_TIMESTAMP);
 
+
+-- Table modules
+CREATE TABLE modules (
+    id SERIAL PRIMARY KEY,
+    code_m VARCHAR(20) UNIQUE NOT NULL,
+    nom_m VARCHAR(100) NOT NULL,
+    volume_horaire INT,
+    code_f VARCHAR(10) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (code_f) REFERENCES filieres(CodeF) ON DELETE CASCADE
+);
+
+-- Insertion sample modules
+INSERT INTO modules (code_m, nom_m, volume_horaire, code_f) VALUES 
+('PHP_01', 'Développement PHP', 40, 'GINFO'),
+('DB_02', 'Bases de données Avancées', 30, 'GINFO'),
+('NET_01', 'Réseaux Mobiles', 35, 'GTR'),
+('JAVA_01', 'Programmation JAVA', 45, 'GINFO');
+
+
 INSERT INTO etudiants (Code, Nom, Prenom, Filiere, Note, date_naissance, email, telephone, created_at) VALUES 
 ('E001', 'Alaoui', 'Mohammed', 'GINFO', 15.5, '2000-01-15', 'm.alaoui@upf.ac.ma', '0612345678', CURRENT_TIMESTAMP),
 ('E002', 'Benjelloun', 'Sara', 'GINFO', 17.0, '2000-03-20', 's.benjelloun@upf.ac.ma', '0623456789', CURRENT_TIMESTAMP),
